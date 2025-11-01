@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nguyễn Hoàng Phong — Giới thiệu</title>
+
+  <!-- Google Font (sắc cạnh, hợp style huyền ảo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #050006;
+      --bg2: #0b0b1a;
+      --accent: #7cf0ff;
+      --glow: rgba(124,240,255,0.12);
+      --card: rgba(255,255,255,0.03);
+      --muted: rgba(255,255,255,0.5);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #e6f7ff;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(124,240,255,0.03), transparent 10%),
+        radial-gradient(800px 400px at 90% 85%, rgba(200,120,255,0.02), transparent 10%),
+        linear-gradient(160deg, var(--bg1), var(--bg2) 60%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    /* container */
+    .card{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(124,240,255,0.08);
+      border-radius:16px;
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6), 0 0 40px rgba(124,240,255,0.03) inset;
+      backdrop-filter: blur(6px);
+    }
+
+    /* floating glow circles for vibe */
+    .card::before, .card::after{
+      content:"";
+      position:absolute;
+      filter: blur(40px);
+      opacity:0.45;
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+    .card::before{
+      width:420px;height:420px;
+      background: radial-gradient(circle at 30% 30%, #7cf0ff33, transparent 30%);
+      top:-120px; left:-100px;
+    }
+    .card::after{
+      width:360px;height:360px;
+      background: radial-gradient(circle at 70% 70%, #c078ff22, transparent 30%);
+      bottom:-100px; right:-120px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    /* left column - profile card */
+    .profile{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .avatar{
+      width:100%;
+      height:220px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Orbitron", monospace;
+      color:var(--accent);
+      font-size:28px;
+      letter-spacing:2px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(120deg, rgba(124,240,255,0.02), rgba(192,120,255,0.02));
+      mix-blend-mode: overlay;
+    }
+
+    .info{
+      margin-top:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      font-size:14.5px;
+      color:var(--muted);
+    }
+    .info b{color:#fff;font-weight:600;display:inline-block;width:110px}
+
+    .hobby{
+      margin-top:8px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      background: rgba(124,240,255,0.06);
+      border:1px solid rgba(124,240,255,0.06);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--accent);
+      font-weight:600;
+      font-family: "Orbitron", monospace;
+    }
+
+    /* right column - details, CTA */
+    .main{
+      padding:18px;
+    }
+    .title{
+      font-family: "Orbitron", monospace;
+      font-size:34px;
+      margin:0 0 6px 0;
+      color:var(--accent);
+      text-shadow: 0 6px 18px rgba(124,240,255,0.07);
+    }
+    .subtitle{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .card-block{
+      background:var(--card);
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.02);
+      margin-bottom:14px;
+    }
+
+    .contact{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      background: linear-gradient(90deg, rgba(124,240,255,0.08), rgba(192,120,255,0.05));
+      border:1px solid rgba(124,240,255,0.12);
+      color:var(--accent);
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+    .btn:hover{ transform: translateY(-4px); box-shadow: 0 14px 34px rgba(8,12,28,0.6); }
+
+    .fb{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      color:#0b1220;
+      background: linear-gradient(90deg,#7cf0ff,#c078ff);
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 8px 30px rgba(124,240,255,0.12);
+    }
+
+    /* small details */
+    .meta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr; }
+      .avatar{height:180px}
+    }
+
+    /* subtle animated underline for title */
+    .title::after{
+      content:"";
+      display:block;
+      height:6px;
+      width:60px;
+      border-radius:6px;
+      margin-top:10px;
+      background: linear-gradient(90deg,var(--accent), #c078ff);
+      opacity:0.9;
+      transform-origin:left center;
+      animation: pulse 3s ease-in-out infinite;
+      box-shadow: 0 6px 20px rgba(124,240,255,0.06);
+    }
+    @keyframes pulse{
+      0%{transform:scaleX(0.7);opacity:0.6}
+      50%{transform:scaleX(1);opacity:1}
+      100%{transform:scaleX(0.7);opacity:0.6}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Giới thiệu Nguyễn Hoàng Phong">
+    <div class="grid">
+      <!-- Left: Profile card -->
+      <aside class="profile" aria-labelledby="profile-heading">
+        <div class="avatar" id="profile-heading" aria-hidden="true">
+          NGUYỄN<br>HOÀNG<br>PHONG
+        </div>
+
+        <div class="info" aria-live="polite">
+          <div><b>Ngày sinh:</b> 11/01/2008</div>
+          <div><b>Giới tính:</b> Nam</div>
+          <div><b>Địa chỉ:</b> Vạn Điểm, Thường Tín, Hà Nội</div>
+          <div><b>Học Sinh:</b> A2-K59-Phú Xuyên A</div>
+          <div style="display:flex;flex-direction:column">
+            <span style="font-weight:600;color:#fff;margin-top:6px">Sở thích</span>
+            <div class="hobby" role="list">
+              <span class="chip" role="listitem">Bắn FreeFire</span>
+              <span class="chip" role="listitem">Cày game</span>
+              <span class="chip" role="listitem">Đá bóng</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Main details -->
+      <section class="main" aria-labelledby="main-heading">
+        <h1 class="title" id="main-heading">Nguyễn Hoàng Phong</h1>
+        <p class="subtitle">Học sinh | Gamer | Cầu thủ nghiệp dư — phong cách đen huyền ảo</p>
+
+        <div class="card-block" aria-hidden="false">
+          <h3 style="margin:0 0 8px 0;color:var(--accent);font-family:Orbitron">Thông tin liên hệ</h3>
+          <div class="contact" style="margin-top:8px">
+            <a class="btn" href="tel:0946452899" title="Gọi số 0946452899">📞 0946452899</a>
+            <!-- You can replace mailto: with a real email if you want -->
+            <a class="btn" href="mailto:nguyen.h.phong@example.com?subject=Liên hệ" title="Gửi email">✉️ Gửi email</a>
+            <a class="fb" href="https://www.facebook.com/share/1D2FfFwGY9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook">
+              🔗 Facebook
+            </a>
+          </div>
+        </div>
+
+        <div class="card-block" aria-hidden="false">
+          <h3 style="margin:0 0 8px 0;color:var(--accent);font-family:Orbitron">Tóm tắt</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.6">
+            Xin chào — mình là Nguyễn Hoàng Phong, sinh 11/01/2008. Mình thích chơi FreeFire, cày game cùng đội,
+            và đá bóng vào cuối tuần để giải trí. Mục tiêu là cân bằng học tập và đam mê, tham gia các hoạt động đội nhóm và cải thiện kỹ năng.
+          </p>
+        </div>
+
+        <footer>
+          <div>✨ Một profile nhỏ — phong cách tối, nổi bật</div>
+          <div style="opacity:0.8;font-size:13px">Cập nhật: <time datetime="2025-11-01">01/11/2025</time></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
